@@ -1,0 +1,342 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Эола — Итоги года Drama Palace</title>
+
+    <!-- Подключаем красивые шрифты из Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ОБЩИЕ НАСТРОЙКИ --- */
+        body {
+            background: radial-gradient(circle at center, #1e1e38 0%, #11111f 100%);
+            color: #eee;
+            font-family: 'Montserrat', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- МАГИЯ ЗВЕЗДНОГО ФОНА --- */
+        .star-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .stars-small {
+            background-image: radial-gradient(1px 1px at 10% 10%, #fff, transparent), radial-gradient(1px 1px at 20% 40%, #fff, transparent), radial-gradient(1px 1px at 35% 70%, #fff, transparent), radial-gradient(1px 1px at 50% 20%, #fff, transparent), radial-gradient(1px 1px at 65% 50%, #fff, transparent), radial-gradient(1px 1px at 80% 80%, #fff, transparent), radial-gradient(1px 1px at 90% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 15% 85%, #fff, transparent), radial-gradient(1px 1px at 45% 95%, #fff, transparent), radial-gradient(1.5px 1.5px at 75% 15%, #fff, transparent);
+            background-size: 250px 250px;
+            animation: twinkle-small 5s infinite alternate;
+        }
+
+        .stars-big {
+            background-image: radial-gradient(2px 2px at 15% 25%, #f7d774, transparent), radial-gradient(3px 3px at 40% 60%, #fffbe0, transparent), radial-gradient(2px 2px at 70% 40%, #f7d774, transparent), radial-gradient(3px 3px at 85% 75%, #fffbe0, transparent), radial-gradient(2.5px 2.5px at 55% 90%, #f7d774, transparent);
+            background-size: 350px 350px;
+            animation: twinkle-big 7s infinite alternate, drift 20s linear infinite;
+        }
+
+        .sparkles {
+            background-image: radial-gradient(2px 2px at 10% 80%, #fff, transparent), radial-gradient(2.5px 2.5px at 30% 20%, #f7d774, transparent), radial-gradient(2px 2px at 60% 50%, #fff, transparent), radial-gradient(3px 3px at 80% 10%, #fffbe0, transparent), radial-gradient(2px 2px at 90% 60%, #f7d774, transparent);
+            background-size: 400px 400px;
+            animation: sparkle-float 12s linear infinite;
+        }
+
+        /* --- АНИМАЦИИ ФОНА --- */
+        @keyframes twinkle-small {
+            0% {
+                opacity: 0.3;
+            }
+
+            100% {
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes twinkle-big {
+            0% {
+                opacity: 0.2;
+                filter: drop-shadow(0 0 0px #f7d774);
+            }
+
+            50% {
+                opacity: 1;
+                filter: drop-shadow(0 0 8px #f7d774);
+            }
+
+            100% {
+                opacity: 0.2;
+                filter: drop-shadow(0 0 0px #f7d774);
+            }
+        }
+
+        @keyframes drift {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 350px 350px;
+            }
+        }
+
+        @keyframes sparkle-float {
+            0% {
+                background-position: 0 400px;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                background-position: 0 0;
+                opacity: 0;
+            }
+        }
+
+        /* --- АНИМАЦИИ ПОЯВЛЕНИЯ ТЕКСТА --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- КНОПКА НАЗАД --- */
+        .back {
+            color: #9aa5b1;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.2s;
+            display: inline-block;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease-out forwards;
+            position: relative;
+            z-index: 1;
+        }
+
+            .back:hover {
+                color: #f7d774;
+            }
+
+        /* --- ШАПКА ПРОФИЛЯ --- */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid rgba(247, 215, 116, 0.2);
+            padding-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out 0.1s forwards;
+            opacity: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+            .profile-header img {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid #f7d774;
+                box-shadow: 0 0 20px rgba(247, 215, 116, 0.3);
+            }
+
+            .profile-header h1 {
+                font-family: 'Cinzel', serif;
+                font-size: 46px;
+                margin: 0;
+                background: linear-gradient(90deg, #f7d774 0%, #fffbe0 50%, #f7d774 100%);
+                background-size: 200% auto;
+                color: transparent;
+                -webkit-background-clip: text;
+                background-clip: text;
+                animation: shine 3s linear infinite;
+            }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* --- ЗАГОЛОВКИ РАЗДЕЛОВ --- */
+        .section-title {
+            color: #f7d774;
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- БЛОК СТАТИСТИКИ --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card {
+            background: rgba(26, 26, 46, 0.6);
+            border-left: 4px solid #f7d774;
+            padding: 15px 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(4px);
+        }
+
+            .stat-card .label {
+                font-size: 14px;
+                color: #9aa5b1;
+                margin-bottom: 5px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .stat-card .value {
+                font-size: 22px;
+                font-weight: bold;
+                color: #fff;
+            }
+
+        /* --- БЛОК ЦИТАТЫ --- */
+        .quote-box {
+            background: rgba(247, 215, 116, 0.1);
+            border: 1px dashed #f7d774;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            margin-top: 15px;
+            backdrop-filter: blur(4px);
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+            opacity: 0;
+            z-index: 1;
+        }
+
+            .quote-box::before {
+                content: "“";
+                font-size: 80px;
+                color: #f7d774;
+                position: absolute;
+                top: -10px;
+                left: 20px;
+                opacity: 0.3;
+                font-family: serif;
+            }
+
+        .quote-text {
+            font-size: 20px;
+            font-style: italic;
+            color: #eee;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- БЛОК ФАКТА --- */
+        .fact-box {
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 16px;
+            padding: 25px;
+            border-left: 4px solid #ff5e5e;
+            margin-top: 15px;
+            backdrop-filter: blur(4px);
+            animation: fadeInUp 0.8s ease-out 0.5s forwards;
+            opacity: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fact-text {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .fact-emoji {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="star-layer stars-small"></div>
+    <div class="star-layer stars-big"></div>
+    <div class="star-layer sparkles"></div>
+
+    <a href="index.html" class="back">← Назад ко всем участникам</a>
+
+    <div class="profile-header">
+        <img src="ula.jpg" alt="Эола">
+        <h1>Эола</h1>
+    </div>
+
+    <h2 class="section-title">📊 Статистика за год</h2>
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="label">Сообщений</div>
+            <div class="value">2 043</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="label">Дата первого появления</div>
+            <div class="value">19.10.2026</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="label">Семейное положение в Ирисе</div>
+            <div class="value">Свободна</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="label">Последняя полученная награда</div>
+            <div class="value">🏆 маленькая слабая аниме девочка, каваииии</div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">💬 Рандомное сообщение</h2>
+    <div class="quote-box">
+        <p class="quote-text">Сижу мандарины лопаю да сыпью покрываюсь</p>
+    </div>
+
+    <h2 class="section-title">🤯 Прикольный факт</h2>
+    <div class="fact-box">
+        <p class="fact-text">
+            <span class="fact-emoji">🎯</span>
+            Если каждое сообщение — одна звезда, можно составить несколько десятков собственных маленьких созвездий.
+        </p>
+    </div>
+
+</body>
+</html>
